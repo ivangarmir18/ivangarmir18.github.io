@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = {
     initials: 'IG',
     email: 'ivangarmir18@gmail.com',
     github: 'https://github.com/ivangarmir18',
-    linkedin: 'https://www.linkedin.com/in/iv%C3%A1n-garc%C3%ADa-miranda-785a8735b',
+    linkedin: 'https://www.linkedin.com/in/ivangarmir/',
     cvPath: 'assets/cv-ivan-garcia-miranda.pdf',
     photoPath: 'assets/photo-valencia.jpg',
     photoBwPath: 'assets/photo-bw.jpg',
