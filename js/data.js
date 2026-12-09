@@ -56,7 +56,7 @@ window.PORTFOLIO_DATA = {
       ctaCv: 'CV (PDF)',
       featuredTitle: 'Proyectos principales',
       featuredSub: 'Algunos de los proyectos que uso en mi día a día o en los que estoy trabajando ahora.',
-      featuredLink: 'Ver los 8 proyectos'
+      featuredLink: 'Ver los 9 proyectos'
     },
     en: {
       kicker: 'Valencia · 20 y/o',
@@ -71,7 +71,7 @@ window.PORTFOLIO_DATA = {
       ctaCv: 'CV (PDF)',
       featuredTitle: 'Featured projects',
       featuredSub: 'A few of the tools I use day to day and the research I am currently building.',
-      featuredLink: 'View all 8 projects'
+      featuredLink: 'View all 9 projects'
     }
   },
 
@@ -148,9 +148,9 @@ window.PORTFOLIO_DATA = {
     es: {
       eyebrow: 'Selección curada',
       title: 'Proyectos',
-      lead: 'Selección de los 8 proyectos que mejor representan cómo trabajo: producto en producción, investigación temprana para el TFG, herramientas de uso diario y pipelines de datos.',
+      lead: 'Selección de los 9 proyectos que mejor representan cómo trabajo: producto en producción, investigación temprana para el TFG, herramientas de uso diario y pipelines de datos.',
       filters: [
-        { key: 'all', label: 'Todos (8)' },
+        { key: 'all', label: 'Todos (9)' },
         { key: 'ml', label: 'IA y ML' },
         { key: 'product', label: 'Producto y Web' },
         { key: 'data', label: 'Datos y ETL' }
@@ -163,9 +163,9 @@ window.PORTFOLIO_DATA = {
     en: {
       eyebrow: 'Curated selection',
       title: 'Projects',
-      lead: 'A curated set of 8 projects representing how I work: shipped software, early thesis research, daily personal tools, and data pipelines.',
+      lead: 'A curated set of 9 projects representing how I work: shipped software, early thesis research, daily personal tools, and data pipelines.',
       filters: [
-        { key: 'all', label: 'All (8)' },
+        { key: 'all', label: 'All (9)' },
         { key: 'ml', label: 'AI & ML' },
         { key: 'product', label: 'Product & Web' },
         { key: 'data', label: 'Data & ETL' }
@@ -695,6 +695,67 @@ window.PORTFOLIO_DATA = {
         lessons: [
           'Collaborating cleanly across teammates in a shared Git repository.',
           'Building solid responsive web interfaces from scratch without heavy dependencies.'
+        ]
+      }
+    },
+    {
+      id: 'cuidar-a-quien-cuida',
+      featured: true,
+      category: 'product',
+      categories: ['product'],
+      year: '2026',
+      tone: 'cat-product',
+      liveUrl: 'https://ivangarmir18.github.io/cuidar-a-quien-cuida/',
+      repoUrl: 'https://github.com/ivangarmir18/cuidar-a-quien-cuida',
+      stack: ['HTML5 Semántico', 'CSS3', 'JavaScript Vanilla', 'WCAG AA/AAA', 'i18n ES/EN', 'GitHub Pages'],
+      es: {
+        badge: 'Web accesible · ES/EN',
+        title: 'Cuidar a quien cuida',
+        summary: 'Campaña web bilingüe (ES/EN) y accesible para personas sordas sobre crianza positiva y recursos reales de apoyo familiar en València, con lectura fácil, alto contraste y pausa visual guiada.',
+        metric: 'Web publicada en GitHub Pages · WCAG AA/AAA · 0 dependencias',
+        metrics: [
+          { value: 'ES / EN', label: 'Cambio de idioma instantáneo sin recarga' },
+          { value: 'WCAG AAA', label: 'Alto contraste, lectura fácil y 100% visual' },
+          { value: '0 deps', label: 'HTML, CSS y JS puros con QR e impresión' }
+        ],
+        problem:
+          'Una campaña universitaria de Trabajo Social (Universitat de València) necesitaba pasar de un borrador estático básico a una web real, clara, móvil y accesible también para personas sordas y familias bilingües, lista para compartir mediante código QR.',
+        architecture: [
+          'Sistema i18n ligero en JavaScript vanilla con persistencia en localStorage, atributos ARIA dinámicos y modo Lectura fácil que simplifica realmente los textos a frases directas.',
+          'Barra de accesibilidad con tamaño de letra escalable (90%–128%) anclada en píxeles fijos para evitar saltos bajo el cursor, más modo Alto contraste WCAG AAA.',
+          'Guía interactiva de pausa visual de 10 segundos (sin audio obligatorio) y directorio filtrable de recursos reales en València con contacto escrito prioritario (email, WhatsApp/SMS y referencia a SVIsual).',
+          'Código QR SVG incrustado y hoja de estilos @media print para imprimir o guardar la guía en PDF.'
+        ],
+        aiRole:
+          'Enfoque centrado en accesibilidad web real, arquitectura limpia sin frameworks y experiencia móvil para que la web cargue al instante desde cualquier cartel con QR.',
+        lessons: [
+          'Diseñar accesibilidad útil de verdad: contacto escrito para personas sordas, controles que no se mueven al escalar la fuente y lectura fácil real.',
+          'Convertir un documento académico extenso en una interfaz cálida, escaneable y directa.'
+        ]
+      },
+      en: {
+        badge: 'Accessible web · ES/EN',
+        title: 'Cuidar a quien cuida',
+        summary: 'Bilingual (ES/EN), deaf-accessible web campaign on positive parenting and real family support resources in València, featuring Easy Read mode, high contrast, and a visual breathing guide.',
+        metric: 'Live on GitHub Pages · WCAG AA/AAA · Zero dependencies',
+        metrics: [
+          { value: 'ES / EN', label: 'Instant client-side language switching' },
+          { value: 'WCAG AAA', label: 'High contrast, Easy Read & 100% visual' },
+          { value: '0 deps', label: 'Pure HTML, CSS & JS with QR & print view' }
+        ],
+        problem:
+          'A Social Work university campaign (Universitat de València) needed to go from a rough static draft to a clean, mobile-ready, bilingual website genuinely accessible to deaf and hard-of-hearing caregivers and shareable via QR code.',
+        architecture: [
+          'Lightweight vanilla JS i18n layer with localStorage persistence, dynamic ARIA labels, and a real Easy Read mode that simplifies copy into short, single-column statements.',
+          'Fixed-pixel accessibility toolbar with text scaling (90%–128%) that never shifts buttons under the cursor, plus a WCAG AAA High Contrast mode.',
+          '100% visual 10-second breathing pause widget (zero audio required) and filterable València resource directory prioritizing written contact (email, WhatsApp/SMS, and SVIsual video-interpreting).',
+          'Embedded SVG QR code and dedicated @media print stylesheet for handout/PDF printing.'
+        ],
+        aiRole:
+          'Focused on practical web accessibility, zero-dependency performance, and mobile ergonomics so families scanning a poster QR code get an instant, calm experience.',
+        lessons: [
+          'Building accessibility features that genuinely help users rather than superficial toggles.',
+          'Translating a dense academic report into a warm, scannable, bilingual public resource.'
         ]
       }
     }
