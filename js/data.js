@@ -700,62 +700,62 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'cuidar-a-quien-cuida',
-      featured: true,
+      featured: false,
       category: 'product',
       categories: ['product'],
       year: '2026',
       tone: 'cat-product',
-      liveUrl: 'https://ivangarmir18.github.io/cuidar-a-quien-cuida/',
+      liveUrl: 'https://cuidar-a-quien-cuida.vercel.app/',
       repoUrl: 'https://github.com/ivangarmir18/cuidar-a-quien-cuida',
-      stack: ['HTML5 Semántico', 'CSS3', 'JavaScript Vanilla', 'WCAG AA/AAA', 'i18n ES/EN', 'GitHub Pages'],
+      stack: ['HTML5 Semántico', 'CSS3', 'JavaScript Vanilla', 'WCAG AA/AAA', 'i18n ES/EN', 'Vercel'],
       es: {
-        badge: 'Web accesible · ES/EN',
+        badge: 'Apoyo a proyecto familiar · Web',
         title: 'Cuidar a quien cuida',
-        summary: 'Campaña web bilingüe (ES/EN) y accesible para personas sordas sobre crianza positiva y recursos reales de apoyo familiar en València, con lectura fácil, alto contraste y pausa visual guiada.',
-        metric: 'Web publicada en GitHub Pages · WCAG AA/AAA · 0 dependencias',
+        summary: 'Colaboración guiada para ayudar a un familiar a convertir su trabajo universitario de Trabajo Social (UV) en una web real, bilingüe (ES/EN) y accesible para personas sordas, siguiendo sus pautas y contenidos.',
+        metric: 'Desplegada en Vercel · Bilingüe ES/EN · WCAG AA/AAA',
         metrics: [
           { value: 'ES / EN', label: 'Cambio de idioma instantáneo sin recarga' },
-          { value: 'WCAG AAA', label: 'Alto contraste, lectura fácil y 100% visual' },
+          { value: 'WCAG AAA', label: 'Alto contraste, lectura fácil real y 100% visual' },
           { value: '0 deps', label: 'HTML, CSS y JS puros con QR e impresión' }
         ],
         problem:
-          'Una campaña universitaria de Trabajo Social (Universitat de València) necesitaba pasar de un borrador estático básico a una web real, clara, móvil y accesible también para personas sordas y familias bilingües, lista para compartir mediante código QR.',
+          'Un familiar necesitaba transformar el borrador básico de su campaña universitaria de Trabajo Social (Universitat de València) en una web real, clara, adaptada a móvil y accesible también para personas sordas, siguiendo fielmente sus pautas, textos y recursos de València.',
         architecture: [
-          'Sistema i18n ligero en JavaScript vanilla con persistencia en localStorage, atributos ARIA dinámicos y modo Lectura fácil que simplifica realmente los textos a frases directas.',
+          'Sistema i18n ligero en JavaScript vanilla con persistencia en localStorage, atributos ARIA dinámicos y modo Lectura fácil que simplifica de verdad los textos a frases cortas.',
           'Barra de accesibilidad con tamaño de letra escalable (90%–128%) anclada en píxeles fijos para evitar saltos bajo el cursor, más modo Alto contraste WCAG AAA.',
           'Guía interactiva de pausa visual de 10 segundos (sin audio obligatorio) y directorio filtrable de recursos reales en València con contacto escrito prioritario (email, WhatsApp/SMS y referencia a SVIsual).',
-          'Código QR SVG incrustado y hoja de estilos @media print para imprimir o guardar la guía en PDF.'
+          'Código QR SVG incrustado, hoja de estilos @media print y despliegue estático en Vercel.'
         ],
         aiRole:
-          'Enfoque centrado en accesibilidad web real, arquitectura limpia sin frameworks y experiencia móvil para que la web cargue al instante desde cualquier cartel con QR.',
+          'Trabajo práctico siguiendo requisitos de un tercero: aterrizar un documento académico extenso y sus requisitos de inclusión en una interfaz ligera, mantenible y sin dependencias.',
         lessons: [
-          'Diseñar accesibilidad útil de verdad: contacto escrito para personas sordas, controles que no se mueven al escalar la fuente y lectura fácil real.',
-          'Convertir un documento académico extenso en una interfaz cálida, escaneable y directa.'
+          'Traducir las necesidades y pautas de otra persona (no técnica) en un producto web limpio y fácil de usar.',
+          'Aplicar accesibilidad útil de verdad: contacto escrito para personas sordas, controles estables al escalar la fuente y lectura fácil real.'
         ]
       },
       en: {
-        badge: 'Accessible web · ES/EN',
+        badge: 'Family project support · Web',
         title: 'Cuidar a quien cuida',
-        summary: 'Bilingual (ES/EN), deaf-accessible web campaign on positive parenting and real family support resources in València, featuring Easy Read mode, high contrast, and a visual breathing guide.',
-        metric: 'Live on GitHub Pages · WCAG AA/AAA · Zero dependencies',
+        summary: 'Guided collaboration helping a family member turn their Social Work university assignment (UV) into a live, bilingual (ES/EN), deaf-accessible website following their exact guidelines and local resources.',
+        metric: 'Deployed on Vercel · Bilingual ES/EN · WCAG AA/AAA',
         metrics: [
           { value: 'ES / EN', label: 'Instant client-side language switching' },
-          { value: 'WCAG AAA', label: 'High contrast, Easy Read & 100% visual' },
+          { value: 'WCAG AAA', label: 'High contrast, real Easy Read & 100% visual' },
           { value: '0 deps', label: 'Pure HTML, CSS & JS with QR & print view' }
         ],
         problem:
-          'A Social Work university campaign (Universitat de València) needed to go from a rough static draft to a clean, mobile-ready, bilingual website genuinely accessible to deaf and hard-of-hearing caregivers and shareable via QR code.',
+          'A family member needed to turn a rough draft for their Social Work university campaign (Universitat de València) into a real, mobile-ready, bilingual website accessible to deaf and hard-of-hearing caregivers while staying faithful to their content and guidelines.',
         architecture: [
           'Lightweight vanilla JS i18n layer with localStorage persistence, dynamic ARIA labels, and a real Easy Read mode that simplifies copy into short, single-column statements.',
           'Fixed-pixel accessibility toolbar with text scaling (90%–128%) that never shifts buttons under the cursor, plus a WCAG AAA High Contrast mode.',
           '100% visual 10-second breathing pause widget (zero audio required) and filterable València resource directory prioritizing written contact (email, WhatsApp/SMS, and SVIsual video-interpreting).',
-          'Embedded SVG QR code and dedicated @media print stylesheet for handout/PDF printing.'
+          'Embedded SVG QR code, @media print stylesheet, and static deployment on Vercel.'
         ],
         aiRole:
-          'Focused on practical web accessibility, zero-dependency performance, and mobile ergonomics so families scanning a poster QR code get an instant, calm experience.',
+          'Practical client-style build: turning a non-technical brief and academic document into a fast, zero-dependency accessible website.',
         lessons: [
-          'Building accessibility features that genuinely help users rather than superficial toggles.',
-          'Translating a dense academic report into a warm, scannable, bilingual public resource.'
+          'Translating a non-technical person\'s guidelines and constraints into a clean, usable web product.',
+          'Building accessibility features that genuinely help users rather than superficial toggles.'
         ]
       }
     }
