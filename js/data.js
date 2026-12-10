@@ -103,7 +103,7 @@ window.PORTFOLIO_DATA = {
       skillsTitle: 'Stack técnico e idiomas',
       skillsRows: [
         { label: 'Lenguajes', items: ['Python', 'SQL (PostgreSQL / SQLite)', 'HTML / CSS / JavaScript', 'Bash', 'Java (base)'] },
-        { label: 'IA, ML y Audio', items: ['PyTorch', 'SpeechBrain', 'Whisper / GPU Serverless', 'Google Gemini API', 'DSP (LFCC / MFCC / Praat)'] },
+        { label: 'IA, ML y Audio', items: ['PyTorch', 'WavLM / XGBoost', 'SpeechBrain', 'Whisper / GPU Serverless', 'Google Gemini API', 'DSP (LFCC / Praat / FFmpeg)'] },
         { label: 'Datos y Web', items: ['Pandas', 'NumPy', 'BeautifulSoup', 'Selenium', 'Flask', 'FastAPI', 'Vercel / Render'] },
         { label: 'Multimedia y Flujo', items: ['Git / GitHub', 'DaVinci Resolve', 'Unity', 'Blender'] },
         { label: 'Idiomas', items: ['Castellano (Nativo)', 'Valenciano (C1 Oficial)', 'Inglés (B2 CertAcles)', 'Francés (A2 Oficial)'] }
@@ -136,7 +136,7 @@ window.PORTFOLIO_DATA = {
       skillsTitle: 'Technical stack & languages',
       skillsRows: [
         { label: 'Languages', items: ['Python', 'SQL (PostgreSQL / SQLite)', 'HTML / CSS / JavaScript', 'Bash', 'Java (fundamentals)'] },
-        { label: 'AI, ML & Audio', items: ['PyTorch', 'SpeechBrain', 'Whisper / Serverless GPU', 'Google Gemini API', 'DSP (LFCC / MFCC / Praat)'] },
+        { label: 'AI, ML & Audio', items: ['PyTorch', 'WavLM / XGBoost', 'SpeechBrain', 'Whisper / Serverless GPU', 'Google Gemini API', 'DSP (LFCC / Praat / FFmpeg)'] },
         { label: 'Data & Web', items: ['Pandas', 'NumPy', 'BeautifulSoup', 'Selenium', 'Flask', 'FastAPI', 'Vercel / Render'] },
         { label: 'Multimedia & Ops', items: ['Git / GitHub', 'DaVinci Resolve', 'Unity', 'Blender'] },
         { label: 'Spoken Languages', items: ['Spanish (Native)', 'Valencian (C1 Official)', 'English (B2 CertAcles)', 'French (A2 Official)'] }
@@ -285,57 +285,57 @@ window.PORTFOLIO_DATA = {
       tone: 'cat-research',
       privateRepo: true,
       repoUrl: 'https://github.com/ivangarmir18/TFG_Biometria_Voz_ML',
-      stack: ['Python', 'PyTorch', 'SpeechBrain', 'DSP (LFCC/MFCC)', 'Praat', 'FastAPI'],
+      stack: ['Python', 'PyTorch', 'WavLM-Base+', 'XGBoost', 'DSP (LFCC/Praat)', 'FFmpeg (Opus/AMR)', 'FastAPI'],
       es: {
         badge: 'TFG en curso · Privado',
-        title: 'Detección forense de deepfakes de audio (TFG)',
-        summary: 'Investigación y prototipo para detectar voz clonada en llamadas telefónicas (vishing) combinando análisis físico de la señal acústica y Machine Learning.',
-        metric: '95–96% voz limpia · 89,6% VoIP HD · 3.986 muestras · +75 generadores',
+        title: 'Detección forense de clonación de voz (TFG)',
+        summary: 'Investigación orientada a publicación científica: detección de voz clonada en español bajo códecs reales de llamada y WhatsApp, fusionando física acústica (DSP) y WavLM-Base+ para entornos B2B.',
+        metric: 'AUC 0,9934 · 0,37% falsas alarmas · Códecs reales (Opus/AMR) · DSP + WavLM',
         metrics: [
-          { value: '95,1–96,0%', label: 'Acierto en banda ancha (ROC-AUC 0,987)' },
-          { value: '89,6%', label: 'Acierto en VoIP HD (50–7000 Hz)' },
-          { value: '< 100 ms', label: 'Extracción de rasgos en CPU (5 s audio)' }
+          { value: '0,9934 AUC', label: 'Fusión DSP + WavLM (0,37% falsas alarmas)' },
+          { value: '91–92,8%', label: 'Acierto bajo Opus, AMR-WB y AMR-NB reales' },
+          { value: '0,21% FPR', label: 'Solo 3 falsas alarmas en 1.436 humanos ciegos' }
         ],
         problem:
-          'Empecé mi Trabajo de Fin de Grado aproximadamente un año y medio antes del calendario oficial para trabajarlo con rigor real. La pregunta central es si las voces clonadas actuales conservan firmas matemáticas detectables cuando pasan por compresión telefónica y de red.',
+          'Empecé el TFG con bastante margen junto a mi tutor para llevarlo a nivel de investigación real, con el objetivo de publicarlo antes de la defensa. En un entorno B2B (banca, centralitas VoIP o prevención de fraude corporativo) no sirve de nada detectar clones en audio limpio si el sistema se rompe al pasar por una llamada real o dispara falsas alarmas que bloquean a clientes legítimos. El hilo conductor de todo el trabajo es mantener las falsas alarmas por debajo del 1% bajo compresión real.',
         architecture: [
-          'Bloque de laboratorio experimental: scripts aislados y reproducibles comparando LFCC vs MFCC, degradación de canal (VoIP HD y telefonía 300–3400 Hz) y distintos modelos.',
-          'Base previa pública en biometría vocal (TFG_Biometria_Voz_ML con embeddings ECAPA-TDNN y MVP_VoiceAuthenticator en local).',
-          'Evaluación objetiva con ROC-AUC, EER (4,3%), Recall y prioridad en minimizar falsos negativos para alertas informativas no invasivas.',
-          'Hoja de ruta hacia códecs reales (AMR-WB / Opus), inferencia en streaming con ventana deslizante y demostrador web con FastAPI.'
+          'Fase 1 (física acústica DSP): 147 descriptores interpretables por ventana de 5 s (LFCC por bandas, coherencia de fase, jitter y shimmer con Praat) y validación cruzada estricta por locutor en 3.986 audios, confirmando que la franja 3–5 kHz concentra gran parte de la señal forense y resiste mejor que una CNN 2D bajo degradación telefónica.',
+          'Fase 2 (banco propio en español y limpieza SOTA): al comprobar que el primer modelo fallaba contra clonadores modernos en español de 8 kHz, montamos un banco propio en español (5 categorías reales + clones en GPU en la nube con Qwen3-TTS, Chatterbox y F5-Spanish) y demostramos que eliminar sintetizadores antiguos mejora todas las métricas (97,36% y 0,37% de falsas alarmas).',
+          'Códecs reales y examen ciego: al entrenar con transcodificación real en ffmpeg (Opus 16 kbps, AMR-WB y AMR-NB) y calibrar voces humanas de estudio limpio, se revierte el colapso en telefonía (del 49–63% de falsas alarmas al 1,3–4,7%) y se logra un 0,21% de falsas alarmas sobre 1.436 personas inéditas. Acumular ventanas alcanza el 100% de detección en 10 s y reduce las falsas alarmas a la mitad a los 50 s.',
+          'Fusión DSP + WavLM-Base+: unir el bloque físico con embeddings congelados de WavLM-Base+ (procesados en local en RTX 2060) rescata ataques ciegos sobre llamadas de 8 kHz (del 22,5% al 90,0% en F5-Spanish) con el mejor AUC del trabajo (0,9934) y 0,37% de falsas alarmas. Siguiente paso: consolidar el modelo definitivo y montar la demo en directo con FastAPI.'
         ],
         aiRole:
-          'En el TFG la disciplina es estricta: validación por MVPs antes de integrar nada y cero código opaco. Ninguna métrica ni bloque entra en la arquitectura si no aporta ganancia demostrada y si no puedo defenderlo al detalle ante el tribunal.',
+          'Me he apoyado en herramientas de IA para acelerar scripts experimentales y ejecuciones en GPU, pero cada decisión importante nace de romper el modelo a propósito, medir dónde falla y rediseñar el experimento. Antes de cerrar el artículo o la defensa, mi foco está en dominar al detalle cada bloque físico y matemático que hay detrás.',
         lessons: [
-          'Empezar con margen permite experimentar con miles de muestras y decenas de generadores (ElevenLabs, XTTS-v2, F5-TTS, RVC, etc.) en lugar de un prototipo apresurado.',
-          'Demostró que la franja 3.000–5.000 Hz concentra gran parte de las huellas útiles y sobrevive en llamadas HD-Voice / VoLTE.',
-          'Base directa para mi preparación hacia el máster MUIARFID.'
+          'Las métricas en audio limpio en inglés engañan: sin probar español real, códecs de red (Opus/AMR) y grabaciones humanas de estudio, cualquier detector falla al salir del laboratorio.',
+          'Física acústica (DSP) y modelos fundacionales (WavLM) se complementan: el DSP frena las falsas alarmas en humanos y WavLM rescata ataques ciegos en 8 kHz.',
+          'Trabajo vivo con recorrido hacia publicación en congreso y base directa para mi objetivo de cursar el máster MUIARFID en la UPV.'
         ]
       },
       en: {
         badge: 'Thesis in progress · Private',
-        title: 'Forensic Audio Deepfake Detection (BSc Thesis)',
-        summary: 'Research and prototype for detecting cloned voices over phone channels (vishing), combining acoustic signal analysis with Machine Learning.',
-        metric: '95–96% wideband · 89.6% VoIP HD · 3,986 samples · 75+ generators',
+        title: 'Forensic Voice-Cloning Detection (BSc Thesis)',
+        summary: 'Ongoing research aimed at conference publication: Spanish voice-cloning detection over real phone and WhatsApp codecs, fusing physical acoustics (DSP) with WavLM-Base+ for B2B telephony.',
+        metric: '0.9934 AUC · 0.37% FPR · Real codecs (Opus/AMR) · DSP + WavLM fusion',
         metrics: [
-          { value: '95.1–96.0%', label: 'Wideband accuracy (ROC-AUC 0.987)' },
-          { value: '89.6%', label: 'VoIP HD accuracy (50–7000 Hz)' },
-          { value: '< 100 ms', label: 'CPU feature extraction per 5s window' }
+          { value: '0.9934 AUC', label: 'DSP + WavLM fusion (0.37% false alarms)' },
+          { value: '91–92.8%', label: 'Accuracy over real Opus, AMR-WB & AMR-NB' },
+          { value: '0.21% FPR', label: 'Only 3 false alarms across 1,436 unseen humans' }
         ],
         problem:
-          'I started my Bachelor Thesis roughly 1.5 years ahead of schedule to treat it as genuine research. The core question is whether modern voice-cloning models leave mathematical signatures that survive real telephone and VoIP compression.',
+          'I kicked off my Bachelor Thesis well ahead of schedule with my advisor to push it to real research depth, targeting a conference paper before defense. In B2B deployments (banks, VoIP call centers, and corporate anti-fraud), lab-clean scores are meaningless if a detector collapses under phone compression or flags legitimate callers. The core constraint across every experiment is keeping false alarms below 1% on real network audio.',
         architecture: [
-          'Reproducible experiment suite comparing LFCC vs MFCC, channel degradation (VoIP HD and 300–3400 Hz telephony), and classifier families.',
-          'Earlier public groundwork on speaker biometrics (TFG_Biometria_Voz_ML using ECAPA-TDNN embeddings and local MVP_VoiceAuthenticator).',
-          'Quantitative evaluation using ROC-AUC, EER (4.3%), and Recall, tuned to minimize false negatives for non-intrusive fraud warnings.',
-          'Roadmap includes real network codecs (AMR-WB / Opus), sliding-window streaming inference, and a live FastAPI web demonstrator.'
+          'Phase 1 (physical DSP foundation): 147 interpretable acoustic features per 5s window (band-specific LFCC, phase coherence, Praat jitter/shimmer) under strict speaker-grouped cross-validation across 3,986 clips, confirming that the 3–5 kHz band carries key forensic cues and beats a 2D spectrogram CNN under phone degradation.',
+          'Phase 2 (Spanish benchmark & SOTA curation): stress-testing Phase 1 against modern 8 kHz Spanish cloners exposed severe blind spots. We built a 5-category Spanish dataset cloned on cloud GPUs across three distinct SOTA families (Qwen3-TTS, Chatterbox, F5-Spanish) and proved that removing outdated TTS models improves every metric (97.36% accuracy, 0.37% FPR).',
+          'Real codecs & blind human test: adding real ffmpeg codec augmentation (Opus 16 kbps, AMR-WB, AMR-NB) plus clean-studio human calibration reversed telephony collapse (from 49–63% FPR down to 1.3–4.7%) and reached 0.21% FPR across 1,436 completely unseen Spanish speakers. Accumulating 5s windows reaches 100% recall at 10s and halves false alarms by 50s.',
+          'DSP + WavLM-Base+ fusion: combining physical features with frozen WavLM-Base+ embeddings (extracted locally on an RTX 2060) rescues zero-shot 8 kHz attacks (from 22.5% to 90.0% recall on unseen F5-Spanish) while achieving our highest AUC (0.9934) and lowest FPR (0.37%). Next: consolidating the unified pipeline and building the live FastAPI demo.'
         ],
         aiRole:
-          'Strict engineering rule for the thesis: MVP validation before integration and zero black-box bloat. Every acoustic feature and line of code must justify its value quantitatively and be 100% defensible before the thesis panel.',
+          'I used AI tools to speed up experimental scripting and GPU runs, while every turning point came from deliberately stress-testing the detector, diagnosing real failure modes, and redesigning the experiments. My main focus before submitting a paper or defending is mastering every physical and mathematical piece end to end.',
         lessons: [
-          'Starting early makes it possible to benchmark thousands of samples across 75+ generators (ElevenLabs, XTTS-v2, F5-TTS, RVC, etc.).',
-          'Confirmed that the 3–5 kHz band carries strong discriminative cues and survives modern VoLTE / HD-Voice calls.',
-          'Direct foundation for my target MUIARFID AI Master at UPV.'
+          'Clean English lab benchmarks are misleading: without real Spanish audio, network codecs (Opus/AMR), and clean-studio human voices, detectors fail in production.',
+          'Physical acoustics (DSP) and foundation models (WavLM) complement each other: DSP keeps human false alarms near zero while WavLM rescues unseen 8 kHz attacks.',
+          'Active research track aimed at a conference paper and direct preparation for the MUIARFID AI Master at UPV.'
         ]
       }
     },
